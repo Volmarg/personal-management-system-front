@@ -12,7 +12,7 @@
           <div class="mt-6 w-full flex flex-col md:w-2/3">
 
             <CreateEditForm :header="$t('issues.pending.common.createEditForm.header.new')"
-                            @submit="$emit('closeModal')"
+                            @submit="$emit('submit')"
             />
 
           </div>
@@ -52,7 +52,7 @@ export default {
   ],
   emits: [
     "modalClosed",
-    "addNewClick",
+    "submit",
   ],
   methods: {
     /**

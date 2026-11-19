@@ -115,7 +115,7 @@ export default {
       }
 
       if (response.success) {
-        WindowService.reloadHistory();
+        this.$emit('submit');
       }
     }
   },

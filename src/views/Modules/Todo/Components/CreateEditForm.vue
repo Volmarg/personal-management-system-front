@@ -9,8 +9,7 @@
              :label="$t('todo.common.form.createEditTodo.description.label')"
   />
 
-  <ModuleSelect :options="years"
-                :initial-module-id="form.moduleId"
+  <ModuleSelect :initial-module-id="form.moduleId"
                 :initial-record="form.recordId"
                 :force-fetched-record-ids="forceFetchedRecordIds"
                 @record-change="form.recordId = $event"
@@ -36,7 +35,7 @@
                         class="w-full mb-1 md:col-start-1 md:col-end-2 mt-6"
                         button-classes="w-full md:w-auto m-0-force"
                         text-classes="text-center w-full"
-                        @button-click="onSubmit"
+                        @button-click="submitData"
                         v-if="isSubmitVisible"
   />
 </template>
@@ -140,7 +139,7 @@ export default {
     /**
      * @description handle submitting form data - send data to backend
      */
-    async onSubmit(): void {
+    async submitData(): void {
       let data = {
         moduleId: this.form.moduleId,
         recordId: this.form.recordId,

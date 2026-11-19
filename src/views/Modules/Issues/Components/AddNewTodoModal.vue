@@ -9,6 +9,9 @@
       <template #content>
         <CreateEditForm :can-select-module="false"
                         :is-submit-visible="isSubmitVisible"
+                        :initial-module-id="moduleId"
+                        :initial-module-record-id="issueId"
+                        ref="createEditForm"
         />
       </template>
 
@@ -19,6 +22,7 @@
             class="w-full sm:w-auto m-0-force"
             button-classes="w-full sm:w-auto"
             text-classes="text-center w-full"
+            @button-click="onSubmitClick"
         />
       </template>
     </Modal>
@@ -33,15 +37,22 @@ import MediumButtonWithIcon         from "@/components/Navigation/Button/MediumB
 import ResponsiveModalSizeMixin     from "@/mixins/Responsive/ResponsiveModalSizeMixin.vue";
 import TodoModuleMixin              from "@/views/Modules/Todo/Mixin/TodoModuleMixin.vue";
 
+import {CommonState} from "@/scripts/Vue/Store/Module/CommonState";
+
 import {ComponentData} from "@/scripts/Vue/Types/Components/types";
 
 export default {
   data(): ComponentData {
     return {
       showModal: false,
+      moduleId: null as string,
     }
   },
   props: {
+    issueId: {
+      type: Number,
+      required: true,
+    },
     isModalVisible: {
       type     : Boolean,
       required : true,
@@ -64,7 +75,7 @@ export default {
   ],
   emits: [
     "modalClosed",
-    "todoElementAddClick"
+    "submit"
   ],
   methods: {
     /**
@@ -73,9 +84,16 @@ export default {
     onModalClosed(): void {
       this.$emit('modalClosed');
     },
+    async onSubmitClick(): Promise<void> {
+      await this.$refs.createEditForm?.submitData();
+      this.$emit('submit');
+    }
   },
   updated(): void{
     this.showModal = this.isModalVisible;
   },
+  async beforeMount(): Promise<void> {
+    this.moduleId = (await CommonState().getRelationModuleId(this.boundModule.issues)).toString();
+  }
 }
 </script>

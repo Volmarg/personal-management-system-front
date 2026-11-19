@@ -38,7 +38,9 @@
 
     <AddNewTodoModal :is-modal-visible="isHandleTodoModalVisible"
                      :is-submit-visible="false"
+                     :issue-id="id"
                      @modal-closed="this.isHandleTodoModalVisible = false"
+                     @submit="this.isHandleTodoModalVisible = false; $emit('reFetchData')"
     />
 
     <ViewEditModal :is-modal-visible="isViewEditModalVisible"
@@ -55,6 +57,8 @@
 
     <EditTodoModal :is-modal-visible="isTodoEditModalVisible"
                    @modal-closed="isTodoEditModalVisible = false"
+                   @delete-click="$emit('reFetchData')"
+                   @update-confirm-click="$emit('reFetchData')"
                    :todo-data="todo"
                    :can-select-module="false"
     />
@@ -112,7 +116,6 @@ import {ComponentData}                 from "@/scripts/Vue/Types/Components/type
 import {SingleContact, SingleProgress} from "@/scripts/Core/Types/Modules/Issues";
 import {MenuConfiguration}             from "@/scripts/Core/Types/Components/UI/MediumDataBlock";
 
-import TypeChecker         from "@/scripts/Core/Services/Types/TypeChecker";
 import DateTimeProcessor   from "@/scripts/Core/Services/TypesProcessors/DateTimeProcessor";
 import SymfonyIssuesRoutes from "@/router/SymfonyRoutes/Modules/SymfonyIssuesRoutes";
 
@@ -242,14 +245,15 @@ export default {
      *              - update front
      *              - hide modal
      */
-    onRemoveConfirmed(): void {
-      this.$moduleCall.remove(SymfonyIssuesRoutes.ISSUE_BASE_URL, this.id);
+    async onRemoveConfirmed(): Promise<void> {
+      await this.$moduleCall.remove(SymfonyIssuesRoutes.ISSUE_BASE_URL, this.id, false);
+      this.$emit('reFetchData');
     },
     /**
      * @description hide menu, show either create-todo or edit-todo modal
      */
     onHandleTodoClick(): void {
-      if (!this.todo || TypeChecker.isObject(this.todo) && Object.keys(this.todo).length === 0) {
+      if (!this.todo || Object.keys(this.todo).length === 0) {
         this.isHandleTodoModalVisible = true;
       } else {
         this.isTodoEditModalVisible = true;

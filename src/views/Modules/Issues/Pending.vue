@@ -14,7 +14,7 @@
                   :title="issue.name"
                   :description="issue.description"
                   :todo="issue.todo"
-                  @re-fetch-data="() => {}"
+                  @re-fetch-data="getIssues"
       />
     </div>
 
@@ -26,7 +26,7 @@
 
   <AddNewModal :is-modal-visible="isAddNewModalVisible"
                @modal-closed="isAddNewModalVisible = false"
-               title="todo"
+               @submit="isAddNewModalVisible = false; getIssues()"
   >
 
   </AddNewModal>
