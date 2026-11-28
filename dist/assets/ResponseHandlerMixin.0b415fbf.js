@@ -1,0 +1,1 @@
+import{O as e,P as s}from"./index.6a5633bc.js";const o={methods:{handleResponse(o,a){let t=e.getTypeFromCode(o.code),c=o.message;return o.success||(c=o.message?o.message:s.FALLBACK_SAFETY_MESSAGE),c&&e.showAlert(t,c),o.success}}};export{o as _};

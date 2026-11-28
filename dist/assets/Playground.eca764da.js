@@ -1,0 +1,1 @@
+import{_ as e,o as a,e as n,j as r,f as o}from"./index.6a5633bc.js";const s=o("code",null,"src/views/Development/Playground.vue",-1);var t=e({data:()=>({})},[["render",function(e,o,t,d,l,u){return a(),n("div",null,[r(" See frontend file: "),s])}]]);export{t as default};

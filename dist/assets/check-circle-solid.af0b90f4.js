@@ -1,1 +1,1 @@
-var s="/assets/check-circle-solid.93d3f476.svg";export{s as default};
+var e="/assets/check-circle.93d3f476.svg";export{e as default};

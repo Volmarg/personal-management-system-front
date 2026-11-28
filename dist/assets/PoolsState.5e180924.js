@@ -1,0 +1,1 @@
+import{$ as s,aI as t}from"./index.6a5633bc.js";import{S as a}from"./SymfonyJobRoutes.5f86408e.js";const o=s("jobHolidaysPoolsState",{state:()=>({allEntries:[]}),actions:{async getAll(){this.allEntries=await(new t).getAll(a.SETTINGS_HOLIDAYS_POOL_BASE_URL)}}});export{o as P};

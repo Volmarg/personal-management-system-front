@@ -1,1 +1,0 @@
-import{$ as a,aI as s,af as t}from"./index.533dff1f.js";const e=a("financesCurrenciesState",{state:()=>({allEntries:[]}),actions:{async getAll(){this.allEntries=await(new s).getAll(t.SETTINGS_FINANCES_BASE_URL)}}});export{e as F};
