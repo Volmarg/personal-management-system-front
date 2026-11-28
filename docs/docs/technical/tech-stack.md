@@ -2,8 +2,8 @@
 
 ## Backend
 
-- Php8.3
-- Symfony 5.4.x
+- Php8.4
+- Symfony 7.4.x
 - MySQL
 
 ## Frontend

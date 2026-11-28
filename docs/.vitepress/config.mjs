@@ -50,8 +50,9 @@ export default defineConfig({
           { text: 'Installation', link: '/docs/getting-started/installation' },
           { text: 'Project urls', link: '/docs/getting-started/project-urls' },
           { text: 'First usage', link: '/docs/getting-started/first-usage' },
-          { text: 'Migrating from v1', link: '/docs/getting-started/migrating-1-x' },
-          { text: 'Updating v2', link: '/docs/getting-started/updating-2-x' },
+          { text: 'Migrating from v1.x to v2.x', link: '/docs/getting-started/migrating-1-to-2' },
+          { text: 'Migrating from v2.x to v3.x', link: '/docs/getting-started/migrating-2-to-3-0' },
+          { text: 'Auto updates', link: '/docs/getting-started/auto-updates' },
           { text: 'Security concerns', link: '/docs/getting-started/security-concerns' }
         ]
       },

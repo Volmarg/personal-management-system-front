@@ -1,4 +1,7 @@
-# Updating v 2.x
+# This concerns given versions:
+
+- v2.x
+- v3.x
 
 ## General information
 
