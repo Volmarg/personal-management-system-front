@@ -7,22 +7,6 @@ In some cases project relies on `encryption key`.
 The mentioned key is used to for example store encrypted entries of password module, which means that the entries in database
 are encrypted, and no password is stored as plain-text.
 
-To make things easier, project is shipped with **DEFAULT** key, meaning that whoever decides to use the project will have the same key as other ppl.
-
-::: warning
-It's **strongly** advised to remove the default key, and restart the `pms-php-fpm` container afterward. 
-There is a script which will automatically generate random key if none was found.
-
-To remove the key:
-- open the backend project, and open the file `config/packages/config/encryption.yaml`, 
-- set this value
-
-```yaml
-parameters:
-    encrypt_key:
-```
-:::
-
 ::: danger
 Make a backup of the key! Once it's lost You can no longer access any encrypted data.
 :::
