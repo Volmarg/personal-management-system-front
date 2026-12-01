@@ -7,6 +7,10 @@ In some cases project relies on `encryption key`.
 The mentioned key is used to for example store encrypted entries of password module, which means that the entries in database
 are encrypted, and no password is stored as plain-text.
 
+::: info
+The key is generated on the project initial boot.
+:::
+
 ::: danger
 Make a backup of the key! Once it's lost You can no longer access any encrypted data.
 :::
