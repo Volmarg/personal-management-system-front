@@ -48,6 +48,8 @@ import BackendModuleCallConfig from "@/scripts/Dto/BackendModuleCallConfig";
 import BaseApiResponse         from "@/scripts/Response/BaseApiResponse";
 import SymfonyTravelsRoutes    from "@/router/SymfonyRoutes/Modules/SymfonyTravelsRoutes";
 
+import TypeChecker from "@/scripts/Core/Services/Types/TypeChecker";
+
 export default {
   data(): ComponentData {
     return {
@@ -96,10 +98,23 @@ export default {
       if (response.success) {
         this.$emit('submit');
       }
-    }
+    },
+    /**
+     * @description normalize some location data, like for example, multiselect expects an array, while in DB we store just a string
+     */
+    locationDataIntoFormData(): void {
+      this.formData = this.locationData;
+
+      if (TypeChecker.isString(this.formData.category)) {
+        this.formData.category = [this.locationData.category];
+        return;
+      }
+
+      this.formData.category = [];
+    },
   },
   beforeMount(): void {
-    this.formData = this.locationData;
+    this.locationDataIntoFormData();
   },
 }
 </script>
