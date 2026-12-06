@@ -112,7 +112,7 @@ export default {
      */
     onTabSubmit(data): void {
       if (!data) {
-        this.$emit('modalClosed');
+        this.onModalClosed();
         return;
       }
 
@@ -127,6 +127,7 @@ export default {
      */
     onModalClosed(): void {
       this.$emit('modalClosed');
+      this.usedIllness = null;
     },
   },
   created(): void {
