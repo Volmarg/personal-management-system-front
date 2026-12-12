@@ -67,3 +67,27 @@ bQIDAQAB
 Pay attention that the **frontend** key is stored as one-liner with special `new-line` character `\n`.
 This format is important and must be kept!
 :::
+
+## Upload dir - php execution
+
+By default, storage upload dirs are inside `./public/upload` (backend) - following this the nginx (backend) denies
+executing `php` files in `upload` directory.
+
+If you ever decide to change upload dirs structure (backend `.env`), then you have to manually adjust the 
+`docker/nginx/nginx.conf` (backend).
+
+Adjust these lines to your needs:
+
+```nginx
+        # deny executing php in given dirs
+        location ^~ /upload/ {
+            # Serve only static files; never pass to FastCGI
+            try_files $uri =404;
+        }
+```
+
+and restart the nginx container:
+
+```bash
+docker container restart pms-nginx
+```
