@@ -34,8 +34,6 @@ import {ComponentData} from "@/scripts/Vue/Types/Components/types";
 
 import {DoctorAppointmentStore} from "@/scripts/Vue/Store/Module/Health/AppointmentStore";
 
-import BaseError from "@/scripts/Core/Error/BaseError";
-
 export default {
   data(): ComponentData {
     return {
@@ -66,7 +64,8 @@ export default {
   ],
   emits: [
     "modalClosed",
-    "filesSaved"
+    "filesSaved",
+    "newRecordCreated"
   ],
   computed: {
     /**
@@ -107,20 +106,15 @@ export default {
   },
   methods: {
     /**
-     * @description this is needed explicitly for "create" mode. Initially, when the modal is opened, we show only the
-     *              "Illness" tab. With this code, when a user submits a new entry, we instantly show other tabs too.
+     * @description on `create` we close the modal and look for the entry on pagination, then we open the modal
+     *              from the `block` component perspective, else the `create` modal will get messed up
      */
     onTabSubmit(data): void {
-      if (!data) {
+      if (!this.usedIllness && data.singleRecord?.id) {
+        this.$emit("newRecordCreated", {id: data.singleRecord.id})
         this.onModalClosed();
         return;
       }
-
-      if (!data.singleRecord) {
-        throw new BaseError("Illness (singleRecord) is missing in the data object");
-      }
-
-      this.usedIllness = data.singleRecord;
     },
     /**
      * @description handles the situation when modal get closed. Will pass the event further

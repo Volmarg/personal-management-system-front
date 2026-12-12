@@ -140,4 +140,10 @@ export default class ArrayTypeProcessor {
         });
     }
 
+    /**
+     * @description returns first element of array
+     */
+    public static first(array: Array<unknown>): null | unknown {
+        return array[0];
+    }
 }

@@ -10,7 +10,7 @@
              :key="illness.id"
              :illness="illness"
              @files-saved="onFilesSave"
-             ref="illnessBlock"
+             :ref="`${blockRefPrefix}${illness.id}`"
       />
   </div>
 
@@ -35,8 +35,10 @@
     />
 
     <ViewEditModal :is-modal-visible="isAddNewModalVisible"
-                   @modal-closed="isAddNewModalVisible = false;"
                    class="relative z-20"
+                   @modal-closed="isAddNewModalVisible = false;"
+                   @files-saved="onFilesSave"
+                   @new-record-created="onNewRecordCreated"
     />
   </teleport>
 </template>
@@ -55,8 +57,12 @@ import FloatingRoundedPlus from "@/components/Ui/Floating/FloatingRoundedPlus.vu
 import {IllnessStore} from "@/scripts/Vue/Store/Module/Health/IllnessStore";
 
 import PaginationFilterConfigDTO from "@/scripts/Dto/Ui/PaginationResultFilterConfigDTO";
+import SearchCriteriaDTO        from "@/scripts/Dto/SearchCriteriaDTO";
 
 import PaginationMixin from "@/scripts/Vue/Mixins/Ui/PaginationMixin.vue";
+
+import ArrayTypeProcessor from "@/scripts/Core/Services/TypesProcessors/ArrayTypeProcessor";
+import BaseError          from "@/scripts/Core/Error/BaseError";
 
 export default {
   data(): ComponentData {
@@ -88,7 +94,37 @@ export default {
   mixins: [
     PaginationMixin
   ],
+  computed: {
+    blockRefPrefix(): string {
+      return 'illnessBlock-';
+    }
+  },
   methods: {
+    /**
+     * @description opens the edit modal of newly created entry
+     */
+    async onNewRecordCreated(data): Promise<void> {
+      await this.store.getAll();
+      this.illnesses = this.store.allEntries;
+
+      // wait for fetch to update the view
+      this.$nextTick(() => {
+        let searchDto = new SearchCriteriaDTO('id', data.id);
+        this.currentPage = this.findPageWithEntry(searchDto, this.illnesses, this.resultsPerPage);
+        this.filterPagination(this.currentPage, this.resultsPerPage);
+
+        // wait for pagination to update the view
+        this.$nextTick(() => {
+          let blockRef = `${this.blockRefPrefix}${data.id}`;
+          let block = ArrayTypeProcessor.first(this.$refs[blockRef]);
+          if (null === block) {
+            throw new BaseError(`No illness block found for ref: ${blockRef}`);
+          }
+
+          block.isViewEditModalVisible = true;
+        })
+      })
+    },
     /**
      * @description refreshes illnesses states when files gets saved
      */
