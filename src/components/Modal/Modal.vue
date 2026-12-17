@@ -11,7 +11,7 @@
     ></div>
 
     <div class="modal show "
-         :id="id"
+         :id="usedId"
          :class="getModalMainWrapperClasses"
          data-background="light"
     >
@@ -25,7 +25,6 @@
           <span
               class="mt-2 mr-10 font-bold flex flex-col justify-end hover:opacity-50 cursor-pointer opacity-70 self-end fixed z-9"
               @click="toggleMaximise"
-              v-if="id"
           >
             <span class="text-2xl">
               <fa :icon="['far', 'window-maximize']"
@@ -110,6 +109,7 @@
 <script lang="ts">
 
 import MediumButtonWithIcon from "@/components/Navigation/Button/MediumButtonWithIcon.vue";
+import {v4 as uuidv4}       from "uuid";
 
 import {ComponentData} from "@/scripts/Vue/Types/Components/types";
 
@@ -134,6 +134,7 @@ export default {
       }),
       isModalVisible: false,
       isFadeAway: false,
+      usedId: '',
     }
   },
   props: {
@@ -302,10 +303,6 @@ export default {
      * @description checks if modal should be maximised
      */
     maximise(): boolean {
-      if (!this.id) {
-        return false;
-      }
-
       return this.isMaximised;
     }
   },
@@ -369,12 +366,8 @@ export default {
      * @description toggle maximise state
      */
     toggleMaximise(): void {
-      if (!this.id) {
-        return;
-      }
-
       this.isMaximised = !this.isMaximised;
-      LocalStorageService.setModalMaximised(this.id, this.isMaximised);
+      LocalStorageService.setModalMaximised(this.usedId, this.isMaximised);
     },
     /**
      * @description modals can be opened on top of another, so this function checks if there are any modals opened
@@ -431,9 +424,12 @@ export default {
     this.isModalVisible = this.isVisible;
     this.isFadeAway     = !this.isVisible;
 
-    if (this.id) {
-      this.isMaximised = LocalStorageService.isModalMaximised(this.id)
+    this.usedId = `A${uuidv4()}`; // selector MUST begin with letter
+    if (!StringTypeProcessor.isEmptyString(this.id)) {
+      this.usedId = this.id;
     }
+
+    this.isMaximised = LocalStorageService.isModalMaximised(this.usedId)
   },
   unmounted(): void {
     /**
@@ -449,9 +445,7 @@ export default {
         this.focusTopModal();
       }
 
-      if (this.id) {
-        this.isMaximised = LocalStorageService.isModalMaximised(this.id)
-      }
+      this.isMaximised = LocalStorageService.isModalMaximised(this.usedId);
     },
     /**
      * @description handles modal fade away animation by setting the data prop responsible for class with animation to true,

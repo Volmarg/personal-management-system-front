@@ -111,9 +111,6 @@ import TypeChecker         from "@/scripts/Core/Services/Types/TypeChecker";
 import StringTypeProcessor from "@/scripts/Core/Services/TypesProcessors/StringTypeProcessor";
 import ArrayTypeProcessor  from "@/scripts/Core/Services/TypesProcessors/ArrayTypeProcessor";
 import PromiseService      from "@/scripts/Core/Services/Promise/PromiseService";
-import EnvReader           from "@/scripts/Core/System/EnvReader";
-
-import {ToastTypeEnum} from "@/scripts/Libs/ToastNotification";
 
 import MultiselectFocusMixin from "@/components/Form/mixin/MultiselectFocusMixin.vue";
 import ParentLookupMixin     from "@/mixins/Component/ParentLookupMixin.vue";
@@ -347,22 +344,9 @@ export default {
       }
 
       /**
-       * @description we have modal component without ID, keep the default select behavior even if it's glitchy
-       */
-      if (!modalParentComponent.$props.id) {
-        if (EnvReader.isDev()) {
-          let msg = "Got modal without id. Multiselect appendTo fix won't work here!";
-          this.$rootEvent.showNotification(ToastTypeEnum.warning, msg);
-        }
-
-        this.appendTo = '';
-        return;
-      }
-
-      /**
        * @description we must wait for the modal to load first, only then we append the select
        */
-      let selector = `#${modalParentComponent.$props.id} .modal-body`;
+      let selector = `#${modalParentComponent.usedId} .modal-body`;
       PromiseService.buildPeriodicallyCheckedPromise(() => document.querySelector(selector)).then(() => {
         this.appendTo = selector;
       })
